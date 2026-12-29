@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>نهج‌البلاغه | آشنایی عمیق‌تر با این کتاب</title>
+<meta name="description" content="معرفی جامع نهج‌البلاغه: ساختار سه‌گانه، تاریخچه، موضوعات فکری و فلسفی، بخش‌های مهم برای مطالعه، ارزیابی اعتبار تاریخی و مسیر پیشنهادی مطالعه." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+:root{
+  --bg:#f6f2e9;
+  --surface:#fffdf9;
+  --ink:#14231f;
+  --muted:#5d6d68;
+  --gold:#c1993f;
+  --gold-2:#e2c98a;
+  --deep:#0e2f2b;
+  --deep-2:#17453f;
+  --line:#e6ddca;
+  --radius:18px;
+  --shadow:0 14px 40px -18px rgba(14,47,43,.38);
+  --max:1080px;
+}
+body{
+  margin:0;
+  font-family:'Vazirmatn',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.95;
+  font-size:17px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{line-height:1.5;margin:0;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+ul{margin:0;padding:0;list-style:none}
+.container{max-width:var(--max);margin-inline:auto;padding-inline:22px}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at 78% -10%, #1d5a51 0%, #10403a 40%, #08201d 100%);
+  color:#f4eee1;
+  padding:96px 20px 108px;
+  text-align:center;
+  isolation:isolate;
+}
+.hero::before{
+  content:"";
+  position:absolute;inset:0;z-index:-1;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23c1993f' stroke-width='1.1' opacity='0.5'><rect x='30' y='30' width='60' height='60'/><rect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/><circle cx='60' cy='60' r='9'/></g></svg>");
+  background-size:120px 120px;
+  opacity:.16;
+}
+.hero::after{
+  content:"";
+  position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);
+  width:140%;height:120px;
+  background:radial-gradient(ellipse at 50% 100%, rgba(193,153,63,.22), transparent 65%);
+  z-index:-1;
+}
+.hero-kicker{
+  display:inline-block;
+  font-size:.82rem;letter-spacing:.16em;
+  color:var(--gold-2);
+  border:1px solid rgba(226,201,138,.4);
+  border-radius:100px;
+  padding:6px 20px;
+  margin-bottom:26px;
+}
+.hero h1{
+  font-size:clamp(2.6rem,7vw,4.4rem);
+  font-weight:800;
+  letter-spacing:-.01em;
+  background:linear-gradient(180deg,#ffffff 0%,#e9d9ad 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  margin-bottom:18px;
+}
+.hero p.lead{
+  max-width:660px;margin:0 auto;
+  font-size:clamp(1rem,2.4vw,1.12rem);
+  color:#d7d1c4;
+  line-height:2;
+  font-weight:300;
+}
+.hero-actions{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  margin-top:36px;
+}
+.btn{
+  display:inline-block;
+  padding:13px 30px;
+  border-radius:100px;
+  font-weight:600;font-size:.97rem;
+  transition:transform .25s, box-shadow .25s, background .25s;
+  border:1px solid transparent;
+}
+.btn-gold{
+  background:linear-gradient(180deg,#d9b45c,#b98f34);
+  color:#20180a;
+  box-shadow:0 12px 28px -12px rgba(193,153,63,.9);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(193,153,63,.95)}
+.btn-ghost{
+  border-color:rgba(226,201,138,.45);
+  color:#f0e8d5;
+}
+.btn-ghost:hover{background:rgba(226,201,138,.12);transform:translateY(-3px)}
+
+.hero-stats{
+  display:flex;justify-content:center;gap:clamp(20px,6vw,64px);
+  margin-top:52px;flex-wrap:wrap;
+}
+.stat{min-width:96px}
+.stat b{
+  display:block;
+  font-size:clamp(1.5rem,4vw,2rem);
+  font-weight:800;
+  color:var(--gold-2);
+  line-height:1.3;
+}
+.stat span{font-size:.82rem;color:#b8b3a5;letter-spacing:.05em}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,242,233,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--max);margin-inline:auto;
+  padding:12px 22px;
+  display:flex;align-items:center;gap:18px;
+}
+.brand{
+  font-weight:800;font-size:1.02rem;color:var(--deep);
+  white-space:nowrap;
+  display:flex;align-items:center;gap:8px;
+}
+.brand::before{
+  content:"";width:9px;height:9px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  border-radius:2px;
+  flex:none;
+}
+.nav-links{
+  display:flex;gap:4px;overflow-x:auto;
+  scrollbar-width:none;
+  flex:1;
+  padding-block:2px;
+}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  padding:7px 14px;border-radius:100px;
+  font-size:.88rem;color:var(--muted);
+  white-space:nowrap;font-weight:500;
+  transition:background .25s,color .25s;
+}
+.nav-links a:hover{background:#ece5d5;color:var(--deep)}
+.nav-links a.active{background:var(--deep);color:#f0e8d5}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:82px 0}
+.section.alt{background:linear-gradient(180deg,#fbf8f1,#f3eee2)}
+.section-head{max-width:720px;margin-bottom:44px}
+.kicker{
+  display:inline-block;
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--gold);
+  margin-bottom:10px;
+}
+.section-head h2{
+  font-size:clamp(1.5rem,3.6vw,2.05rem);
+  color:var(--deep);
+  margin-bottom:14px;
+  position:relative;
+  padding-bottom:16px;
+}
+.section-head h2::after{
+  content:"";position:absolute;bottom:0;right:0;
+  width:58px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2));
+}
+.section-head p{color:var(--muted);font-size:1rem;font-weight:300}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 24px;
+  box-shadow:0 6px 22px -18px rgba(14,47,43,.6);
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+  height:100%;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow);
+  border-color:var(--gold-2);
+}
+.card h3{font-size:1.06rem;color:var(--deep);margin-bottom:10px}
+.card p{color:var(--muted);font-size:.93rem;font-weight:300;line-height:1.9}
+
+.ico{
+  width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#f5ecd8,#e9dbba);
+  color:#8a6a1e;
+  font-size:1.25rem;
+  margin-bottom:16px;
+  border:1px solid #e7dcc2;
+}
+.num-badge{
+  display:inline-grid;place-items:center;
+  min-width:62px;height:38px;padding-inline:14px;
+  border-radius:100px;
+  background:var(--deep);
+  color:var(--gold-2);
+  font-weight:800;font-size:.92rem;
+  margin-bottom:14px;
+  letter-spacing:.02em;
+}
+
+/* ---------- QUOTE ---------- */
+.quote{
+  position:relative;
+  margin:22px 0 0;
+  padding:20px 26px 20px 26px;
+  background:linear-gradient(135deg,#fffdf6,#f5edda);
+  border-inline-start:4px solid var(--gold);
+  border-radius:14px;
+  font-size:1rem;
+  color:#2c3b36;
+  font-weight:500;
+  box-shadow:0 8px 26px -20px rgba(14,47,43,.7);
+}
+.quote::before{
+  content:"❝";
+  position:absolute;top:-6px;inset-inline-start:14px;
+  font-size:2rem;color:var(--gold-2);opacity:.65;line-height:1;
+}
+.quote em{display:block;font-style:normal;color:var(--muted);font-size:.88rem;font-weight:300;margin-top:8px}
+
+/* ---------- CHIPS ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.chip{
+  font-size:.85rem;
+  padding:6px 15px;
+  border-radius:100px;
+  background:#f4efe3;
+  border:1px solid var(--line);
+  color:#4e5c57;
+  font-weight:400;
+  transition:background .25s,border-color .25s;
+}
+.chip:hover{background:#efe6d1;border-color:var(--gold-2)}
+
+/* ---------- TIMELINE / PROFILE ---------- */
+.profile{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:16px;
+  margin-top:26px;
+}
+.profile-item{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:16px 18px;
+}
+.profile-item span{
+  display:block;font-size:.78rem;color:var(--gold);
+  font-weight:600;letter-spacing:.06em;margin-bottom:4px;
+}
+.profile-item b{font-size:.96rem;color:var(--deep);font-weight:600}
+
+.note{
+  margin-top:26px;
+  background:linear-gradient(135deg,#fffdf6,#f6efdd);
+  border:1px dashed var(--gold-2);
+  border-radius:16px;
+  padding:22px 24px;
+  font-size:.95rem;
+  color:#43524d;
+  font-weight:300;
+}
+.note strong{color:var(--deep);font-weight:700}
+
+/* ---------- TABLE ---------- */
+.table-wrap{
+  overflow-x:auto;
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  background:var(--surface);
+  box-shadow:0 8px 30px -22px rgba(14,47,43,.7);
+}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:.93rem}
+thead th{
+  background:var(--deep);
+  color:#f0e8d5;
+  font-weight:600;
+  padding:15px 18px;
+  text-align:right;
+  font-size:.88rem;
+  letter-spacing:.03em;
+  white-space:nowrap;
+}
+tbody td{
+  padding:14px 18px;
+  border-bottom:1px solid #f0e9da;
+  color:#3d4c47;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .22s}
+tbody tr:hover{background:#faf6ec}
+tbody td:first-child{
+  font-weight:700;color:var(--deep);white-space:nowrap;
+}
+tbody td:nth-child(2){color:#6b5a2d;font-weight:500;white-space:nowrap}
+
+/* ---------- STEPS ---------- */
+.steps{display:grid;gap:14px;counter-reset:step}
+.step{
+  display:flex;gap:18px;align-items:flex-start;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:20px 22px;
+  transition:transform .3s, box-shadow .3s, border-color .3s;
+}
+.step:hover{transform:translateX(-6px);border-color:var(--gold-2);box-shadow:var(--shadow)}
+.step-no{
+  flex:none;
+  width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#1a4a43,#0e2f2b);
+  color:var(--gold-2);
+  font-weight:800;font-size:.98rem;
+  box-shadow:0 8px 18px -12px rgba(14,47,43,.9);
+}
+.step b{display:block;color:var(--deep);font-size:1rem;margin-bottom:3px}
+.step p{color:var(--muted);font-size:.9rem;font-weight:300;line-height:1.85}
+
+/* ---------- ANGLE CARDS ---------- */
+.angle{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px 26px;
+  overflow:hidden;
+  transition:transform .35s, box-shadow .35s;
+}
+.angle::before{
+  content:"";
+  position:absolute;top:0;inset-inline-start:0;
+  width:100%;height:4px;
+  background:linear-gradient(90deg,var(--gold),var(--gold-2),transparent);
+}
+.angle:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.angle .tag{
+  font-size:.75rem;font-weight:700;color:var(--gold);
+  letter-spacing:.1em;
+}
+.angle h3{font-size:1.1rem;color:var(--deep);margin:8px 0 12px}
+.angle p{font-size:.93rem;color:var(--muted);font-weight:300;line-height:1.95}
+
+/* ---------- FOOTER ---------- */
+.footer{
+  background:radial-gradient(circle at 20% 0%, #1a4a43, #0b2522 70%);
+  color:#cfd8d3;
+  padding:70px 20px 44px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.footer::before{
+  content:"";
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23c1993f' stroke-width='1.1' opacity='0.5'><rect x='30' y='30' width='60' height='60'/><rect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/></g></svg>");
+  opacity:.09;
+}
+.footer > *{position:relative}
+.footer h2{
+  color:#f0e8d5;
+  font-size:clamp(1.3rem,3.4vw,1.75rem);
+  margin-bottom:14px;
+}
+.footer p{
+  max-width:620px;margin:0 auto;
+  font-weight:300;font-size:.96rem;color:#a9b8b2;line-height:2;
+}
+.footer .chips{justify-content:center;margin-top:28px}
+.footer .chip{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(226,201,138,.28);
+  color:#d9d2c1;
+}
+.footer .chip:hover{background:rgba(226,201,138,.16)}
+.footer-bottom{
+  margin-top:46px;padding-top:22px;
+  border-top:1px solid rgba(226,201,138,.16);
+  font-size:.82rem;color:#7e918b;
+  letter-spacing:.04em;
+}
+
+/* ---------- REVEAL ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .75s cubic-bezier(.2,.7,.3,1), transform .75s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- TO TOP ---------- */
+.totop{
+  position:fixed;
+  inset-inline-start:22px;bottom:22px;
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--deep);
+  color:var(--gold-2);
+  border:1px solid rgba(226,201,138,.4);
+  cursor:pointer;
+  opacity:0;pointer-events:none;
+  transition:opacity .35s, transform .35s;
+  z-index:70;
+  font-size:1.1rem;
+  box-shadow:0 10px 26px -12px rgba(14,47,43,.9);
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{transform:translateY(-4px)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:640px){
+  body{font-size:16px}
+  .section{padding:60px 0}
+  .hero{padding:70px 18px 84px}
+  .nav-inner{padding:10px 16px;gap:10px}
+  .brand{font-size:.92rem}
+  .step{flex-direction:row;gap:14px;padding:18px}
+  .quote{padding:18px 20px;font-size:.95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <span class="hero-kicker">اندیشهٔ اسلامی · ادب عربی</span>
+  <h1>نهج‌البلاغه</h1>
+  <p class="lead">
+    مجموعه‌ای از سخنان، خطبه‌ها، نامه‌ها و کلمات کوتاه امام علی (ع)؛ اثری که فقط یک کتاب مذهبی نیست
+    و می‌توان آن را از زاویهٔ فلسفه، سیاست، جامعه‌شناسی، ادبیات و اخلاق نیز خواند و بررسی کرد.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-gold" href="#path">شروع مسیر مطالعه</a>
+    <a class="btn btn-ghost" href="#about">دربارهٔ کتاب</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>۲۴۱</b><span>خطبه</span></div>
+    <div class="stat"><b>۷۹</b><span>نامه</span></div>
+    <div class="stat"><b>۴۸۰</b><span>حکمت</span></div>
+  </div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">نهج‌البلاغه</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">معرفی</a>
+      <a href="#structure">ساختار</a>
+      <a href="#history">تاریخچه</a>
+      <a href="#themes">موضوعات</a>
+      <a href="#must-read">بخش‌های مهم</a>
+      <a href="#authenticity">اعتبار تاریخی</a>
+      <a href="#path">مسیر مطالعه</a>
+      <a href="#angles">سه زاویه</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">معرفی</span>
+      <h2>نهج‌البلاغه چیست و چرا اهمیت دارد؟</h2>
+      <p>
+        نهج‌البلاغه یکی از آثار مهم ادبی، تاریخی و دینی در فرهنگ اسلامی است که مجموعه‌ای از سخنان،
+        خطبه‌ها، نامه‌ها و کلمات کوتاه امام علی (ع) را در بر می‌گیرد. این کتاب صرفاً دربارهٔ عبادت و
+        مسائل دینی سخن نمی‌گوید، بلکه به موضوعاتی مثل ماهیت انسان، عدالت، قدرت، حکومت، ثروت، فقر،
+        آزادی، مرگ، عقل و اخلاق می‌پردازد.
+      </p>
+    </div>
+
+    <div class="grid grid-4">
+      <article class="card reveal">
+        <div class="ico">✒️</div>
+        <h3>جایگاه ادبی</h3>
+        <p>از نظر ادبی، یکی از آثار برجستهٔ زبان عربی است و قرن‌ها الگوی بلاغت و فصاحت شمرده شده است.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico">⚖️</div>
+        <h3>عدالت و حقوق مردم</h3>
+        <p>دربارهٔ عدالت، حقوق مردم و مسئولیت حاکمان بحث‌های مهم و کم‌نظیری دارد.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico">🏛️</div>
+        <h3>مدیریت و حکومت</h3>
+        <p>دیدگاه‌هایی دربارهٔ شیوهٔ ادارهٔ جامعه، انتخاب کارگزاران و مسئولیت‌پذیری ارائه می‌کند.</p>
+      </article>
+      <article class="card reveal">
+        <div class="ico">💡</div>
+        <h3>عمق فلسفی و اخلاقی</h3>
+        <p>موضوعات فلسفی و اخلاقی عمیقی را مطرح می‌کند؛ از شناخت انسان تا نسبت عقل و دانش.</p>
+      </article>
+    </div>
+
+    <div class="note reveal">
+      <strong>یک نکتهٔ جالب:</strong> نهج‌البلاغه فقط یک کتاب مذهبی نیست؛ می‌توان آن را از زاویهٔ فلسفه،
+      سیاست، جامعه‌شناسی، ادبیات و اخلاق هم مطالعه کرد و هر بار لایهٔ تازه‌ای از آن را دید.
+    </div>
+  </div>
+</section>
+
+<!-- ================= STRUCTURE ================= -->
+<section class="section alt" id="structure">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">ساختار</span>
+      <h2>ساختار سه‌گانهٔ کتاب</h2>
+      <p>کتاب سه بخش اصلی دارد که هر کدام لحن و کارکرد خود را دارند.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="card reveal">
+        <span class="num-badge">۲۴۱ خطبه</span>
+        <h3>خطبه‌ها</h3>
+        <p>
+          سخنرانی‌هایی دربارهٔ خداشناسی، عدالت، دنیا، مرگ، حکومت و مسائل اجتماعی. موضوعاتی مانند
+          آفرینش جهان، رابطهٔ انسان با هستی و مسئولیت اجتماعی در این بخش پررنگ است.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <span class="num-badge">۷۹ نامه</span>
+        <h3>نامه‌ها</h3>
+        <p>
+          نامه‌هایی خطاب به فرمانداران، حاکمان، دوستان و دیگر افراد؛ از جمله نامهٔ معروف به
+          مالک اشتر دربارهٔ شیوهٔ درست حکومت‌داری، مدیریت، روابط سیاسی و حقوق مردم.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <span class="num-badge">۴۸۰ حکمت</span>
+        <h3>حکمت‌ها</h3>
+        <p>
+          جملات کوتاه و عمیقی دربارهٔ زندگی، اخلاق، عقل، انسان‌شناسی و رفتار انسان. این بخش
+          فشرده‌ترین و در دسترس‌ترین دروازهٔ ورود به تفکر کتاب است.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HISTORY ================= -->
+<section class="section" id="history">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">تاریخچه</span>
+      <h2>چه کسی آن را گردآوری کرده است؟</h2>
+      <p>
+        نهج‌البلاغه در قرن چهارم هجری توسط <strong>سید رضی</strong>، دانشمند شیعه، گردآوری شد.
+        نکتهٔ مهم این است که او نویسندهٔ تمام مطالب کتاب نیست؛ سخنان و نامه‌های منسوب به امام علی (ع)
+        را از منابع مختلف جمع‌آوری کرده است.
+      </p>
+    </div>
+
+    <div class="profile reveal">
+      <div class="profile-item">
+        <span>نام کامل</span>
+        <b>محمد بن حسین موسوی</b>
+      </div>
+      <div class="profile-item">
+        <span>تولد</span>
+        <b>۳۵۹ هجری قمری</b>
+      </div>
+      <div class="profile-item">
+        <span>وفات</span>
+        <b>۴۰۶ هجری قمری</b>
+      </div>
+      <div class="profile-item">
+        <span>زمینهٔ فعالیت</span>
+        <b>ادبیات عرب، علوم دینی، گردآوری متون</b>
+      </div>
+    </div>
+
+    <div class="note reveal">
+      کتاب حدوداً یک قرن و نیم پس از شهادت امام علی (ع) گردآوری شده است؛ همین فاصلهٔ زمانی،
+      بحث دربارهٔ منابع و اسناد آن را مهم می‌کند.
+    </div>
+  </div>
+</section>
+
+<!-- ================= THEMES ================= -->
+<section class="section alt" id="themes">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">محتوای فکری</span>
+      <h2>مهم‌ترین موضوعات فلسفی و فکری</h2>
+      <p>چهار محور اصلی که ستون فقرات اندیشهٔ کتاب را می‌سازند.</p>
+    </div>
+
+    <div class="grid grid-2">
+
+      <!-- الف -->
+      <article class="card reveal">
+        <span class="num-badge">الف</span>
+        <h3>شناخت انسان</h3>
+        <p>
+          یکی از موضوعات محوری نهج‌البلاغه، شناخت انسان و تناقض‌های درونی اوست. کتاب دربارهٔ
+          ویژگی‌هایی مانند غرور و خودخواهی، طمع و حرص، ترس و شجاعت، عقل و نادانی، آگاهی و جهل و
+          تأثیر محیط بر رفتار انسان بحث می‌کند.
+        </p>
+        <div class="chips">
+          <span class="chip">غرور و خودخواهی</span>
+          <span class="chip">طمع و حرص</span>
+          <span class="chip">ترس و شجاعت</span>
+          <span class="chip">عقل و نادانی</span>
+          <span class="chip">آگاهی و جهل</span>
+          <span class="chip">تأثیر محیط</span>
+        </div>
+        <div class="quote">
+          ارزش هر انسانی به چیزی است که آن را نیکو می‌داند و انجام می‌دهد.
+          <em>این جمله انسان را به بررسی ارزش‌های واقعی خودش دعوت می‌کند.</em>
+        </div>
+      </article>
+
+      <!-- ب -->
+      <article class="card reveal">
+        <span class="num-badge">ب</span>
+        <h3>عدالت و حکومت</h3>
+        <p>
+          یکی از مهم‌ترین قسمت‌های نهج‌البلاغه، نگاه آن به قدرت و مسئولیت حاکمان است.
+          نامهٔ ۵۳، معروف به <strong>عهدنامهٔ مالک اشتر</strong>، از مشهورترین متون سیاسی و مدیریتی
+          در ادبیات اسلامی است.
+        </p>
+        <div class="chips">
+          <span class="chip">رفتار عادلانه با مردم</span>
+          <span class="chip">جلوگیری از فساد مسئولان</span>
+          <span class="chip">انتخاب افراد شایسته</span>
+          <span class="chip">توجه به طبقات ضعیف</span>
+          <span class="chip">نظارت بر کارگزاران</span>
+          <span class="chip">جلوگیری از تبعیض</span>
+        </div>
+        <div class="quote">
+          مردم دو دسته‌اند: یا برادر دینی تو هستند یا در آفرینش همانند تو.
+          <em>بیانگر نوعی نگاه انسانی به حقوق افراد، فارغ از تفاوت‌های اعتقادی.</em>
+        </div>
+      </article>
+
+      <!-- ج -->
+      <article class="card reveal">
+        <span class="num-badge">ج</span>
+        <h3>دنیا و زندگی</h3>
+        <p>
+          نهج‌البلاغه دربارهٔ دنیا نگاه قابل تأملی دارد. دنیا در این کتاب به‌خودی‌خود بد معرفی
+          نمی‌شود؛ بلکه دلبستگی افراطی به ثروت، مقام و لذت‌های زودگذر مورد انتقاد قرار می‌گیرد.
+        </p>
+        <div class="chips">
+          <span class="chip">استفاده از امکانات زندگی</span>
+          <span class="chip">تلاش برای پیشرفت</span>
+          <span class="chip">✕ تبدیل ثروت به هدف نهایی</span>
+          <span class="chip">✕ تبدیل قدرت به هدف نهایی</span>
+        </div>
+        <div class="quote">
+          میان دو مفهوم تفاوت گذاشته می‌شود: استفاده از امکانات زندگی و تلاش برای پیشرفت،
+          در برابر تبدیل ثروت و قدرت به هدف نهایی زندگی.
+        </div>
+      </article>
+
+      <!-- د -->
+      <article class="card reveal">
+        <span class="num-badge">د</span>
+        <h3>عقل و دانش</h3>
+        <p>
+          یکی از محورهای مهم کتاب، جایگاه عقل در زندگی انسان است. در حکمت‌های نهج‌البلاغه بارها به
+          اهمیت تفکر، تجربه، یادگیری و کنترل احساسات اشاره شده است.
+        </p>
+        <div class="chips">
+          <span class="chip">تفکر</span>
+          <span class="chip">تجربه</span>
+          <span class="chip">یادگیری</span>
+          <span class="chip">کنترل احساسات</span>
+        </div>
+        <div class="quote">
+          زبان عاقل پشت قلب اوست و قلب نادان پشت زبان او.
+          <em>حکمت ۳۸ — انسان خردمند پیش از سخن گفتن فکر می‌کند؛ اما نادان ابتدا حرف می‌زند و بعد به پیامدهای آن فکر می‌کند.</em>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUST READ ================= -->
+<section class="section" id="must-read">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">راهنمای انتخاب</span>
+      <h2>مهم‌ترین قسمت‌ها برای مطالعه</h2>
+      <p>اگر وقت محدودی داری، این هشت بخش نقطهٔ شروع خوبی هستند.</p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>شماره</th>
+            <th>عنوان</th>
+            <th>موضوع</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>خطبه ۱</td><td>آفرینش و خداشناسی</td><td>فلسفهٔ آفرینش</td></tr>
+          <tr><td>خطبه ۳</td><td>شقشقیه</td><td>تاریخ خلافت</td></tr>
+          <tr><td>خطبه ۸۰</td><td>جایگاه زنان</td><td>دیدگاه تاریخی و اجتماعی</td></tr>
+          <tr><td>خطبه ۱۹۳</td><td>متقین</td><td>ویژگی‌های انسان پرهیزکار</td></tr>
+          <tr><td>نامه ۳۱</td><td>نامه به امام حسن (ع)</td><td>تربیت، زندگی و اخلاق</td></tr>
+          <tr><td>نامه ۴۵</td><td>نامه به عثمان بن حنیف</td><td>ساده‌زیستی مسئولان</td></tr>
+          <tr><td>نامه ۵۳</td><td>عهدنامهٔ مالک اشتر</td><td>سیاست و مدیریت</td></tr>
+          <tr><td>حکمت ۷۰</td><td>ارزش انسان</td><td>شناخت ارزش‌های فردی</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUTHENTICITY ================= -->
+<section class="section alt" id="authenticity">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">پرسش مهم</span>
+      <h2>آیا تمام مطالب نهج‌البلاغه از نظر تاریخی معتبر هستند؟</h2>
+      <p>
+        این یکی از مهم‌ترین پرسش‌ها دربارهٔ کتاب است. باید توجه کرد که نهج‌البلاغه یک مجموعهٔ
+        گردآوری‌شده است، نه یک کتاب حدیثی که برای تک‌تک مطالب آن سند کامل ارائه شده باشد.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <article class="card reveal">
+        <div class="ico">📜</div>
+        <h3>آنچه می‌دانیم</h3>
+        <p>
+          برخی خطبه‌ها و نامه‌ها در منابع تاریخی قدیمی‌تر نیز نقل شده‌اند و همین موضوع، بخشی از
+          اعتبار تاریخی کتاب را پشتیبانی می‌کند.
+        </p>
+      </article>
+      <article class="card reveal">
+        <div class="ico">🔍</div>
+        <h3>آنچه محل اختلاف است</h3>
+        <p>
+          دربارهٔ انتساب برخی مطالب اختلاف‌نظر وجود دارد و پژوهشگران شیعه و اهل سنت دربارهٔ اعتبار
+          بعضی بخش‌ها دیدگاه‌های متفاوتی دارند.
+        </p>
+      </article>
+    </div>
+
+    <div class="note reveal">
+      <strong>نتیجه:</strong> نمی‌توان بدون بررسی سند و منابع تاریخی، تمام مطالب را با قطعیت به
+      امام علی (ع) نسبت داد. این موضوع از ارزش ادبی و فکری کتاب کم نمی‌کند، اما برای مطالعهٔ تاریخی
+      و علمی باید به آن توجه داشت.
+    </div>
+  </div>
+</section>
+
+<!-- ================= PATH ================= -->
+<section class="section" id="path">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">پیشنهاد عملی</span>
+      <h2>مسیر مطالعهٔ نهج‌البلاغه</h2>
+      <p>اگر می‌خواهی کتاب را جدی و عمیق بخوانی، این ترتیب پیشنهاد می‌شود.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-no">۱</div>
+        <div>
+          <b>حکمت‌های کوتاه</b>
+          <p>برای آشنایی با نوع تفکر و نگاه کتاب به زندگی؛ کوتاه‌ترین راه برای گرفتن «حال و هوا»ی اثر.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-no">۲</div>
+        <div>
+          <b>نامهٔ ۳۱</b>
+          <p>برای بررسی دیدگاه‌های تربیتی، اخلاقی و فلسفی؛ نامه‌ای به فرزند، پر از توصیه‌های زندگی‌ساز.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-no">۳</div>
+        <div>
+          <b>خطبهٔ متقین (خطبه ۱۹۳)</b>
+          <p>برای شناخت تصویری که کتاب از انسان آرمانی ارائه می‌دهد.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-no">۴</div>
+        <div>
+          <b>نامهٔ ۵۳ — عهدنامهٔ مالک اشتر</b>
+          <p>برای مطالعهٔ عمیق سیاست، عدالت و مدیریت جامعه.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-no">۵</div>
+        <div>
+          <b>خطبهٔ شقشقیه (خطبه ۳)</b>
+          <p>برای بررسی روایت تاریخی مسئلهٔ خلافت و نسبت کتاب با تاریخ صدر اسلام.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANGLES ================= -->
+<section class="section alt" id="angles">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">برای ادامهٔ بحث</span>
+      <h2>سه زاویهٔ کاملاً متفاوت برای بررسی</h2>
+      <p>
+        این سه زاویه کمک می‌کنند نهج‌البلاغه را صرفاً با نگاه اعتقادی نخوانیم، بلکه آن را
+        به‌عنوان یک اثر فکری و تاریخی نیز نقد و بررسی کنیم.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <article class="angle reveal">
+        <span class="tag">زاویهٔ اول</span>
+        <h3>فلسفی</h3>
+        <p>
+          آیا دیدگاه‌های آن دربارهٔ انسان، جهان، عقل و هستی قابل دفاع هستند؟ آیا استدلال‌های آن
+          در چارچوب فلسفهٔ معاصر هم می‌ایستند؟
+        </p>
+      </article>
+
+      <article class="angle reveal">
+        <span class="tag">زاویهٔ دوم</span>
+        <h3>سیاسی و تاریخی</h3>
+        <p>
+          آیا الگوی حکومتی مطرح‌شده در آن در دنیای واقعی قابل اجراست؟ و روایت‌های تاریخی آن
+          چقدر اعتبار دارند؟
+        </p>
+      </article>
+
+      <article class="angle reveal">
+        <span class="tag">زاویهٔ سوم</span>
+        <h3>اخلاقی و روان‌شناختی</h3>
+        <p>
+          آیا توصیه‌های آن دربارهٔ غرور، خشم، طمع، قدرت و روابط انسانی با شناخت امروزی ما از
+          انسان هم‌خوانی دارند؟
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <h2>دوست داری دربارهٔ کدام جنبه بیشتر صحبت کنیم؟</h2>
+  <p>
+    محتوای واقعی کتاب، اعتبار تاریخی سخنان، دیدگاه‌های سیاسی امام علی (ع) یا بررسی فلسفی
+    حکمت‌های آن — انتخاب با توست.
+  </p>
+  <div class="chips">
+    <span class="chip">محتوای واقعی کتاب</span>
+    <span class="chip">اعتبار تاریخی سخنان</span>
+    <span class="chip">دیدگاه‌های سیاسی</span>
+    <span class="chip">بررسی فلسفی حکمت‌ها</span>
+  </div>
+  <div class="footer-bottom">نهج‌البلاغه · گردآوری سید رضی · قرن چهارم هجری</div>
+</footer>
+
+<!-- ================= BACK TO TOP ================= -->
+<button class="totop" id="toTop" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+(function () {
+  /* --- Scroll reveal --- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = Math.min(i * 70, 320);
+        setTimeout(() => el.classList.add('in'), delay);
+        io.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  /* --- Active nav link --- */
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('#navLinks a');
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        links.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-20% 0px -60% 0px' });
+  sections.forEach(s => navIO.observe(s));
+
+  /* --- Back to top --- */
+  const toTop = document.getElementById('toTop');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        toTop.classList.toggle('show', window.scrollY > 600);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* --- Nav horizontal auto-scroll to active link --- */
+  const navLinks = document.getElementById('navLinks');
+  navLinks.addEventListener('scroll', () => {}, { passive: true });
+})();
+</script>
+
+</body>
+</html>
