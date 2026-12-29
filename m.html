@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="آشنایی عمیق با نهج‌البلاغه؛ تاریخچه، ساختار، موضوعات فلسفی، گزیده متون، اعتبار تاریخی و مسیر مطالعه">
+<title>نهج‌البلاغه | راه بلاغت</title>
+
+<script>
+/* اعمال تم پیش از رندر برای جلوگیری از پرش رنگ */
+(function(){
+  try{
+    var t = localStorage.getItem('nb-theme');
+    if(!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+  document.documentElement.classList.add('js');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- متغیرها و پایه ---------- */
+:root{
+  --bg:#f6f1e6; --bg-alt:#efe7d4; --card:#fffdf7;
+  --ink:#2b2417; --muted:#6f6350;
+  --emerald:#0d5c4d; --emerald-2:#0a4a3e;
+  --emerald-soft:rgba(13,92,77,.10);
+  --gold:#c9a227; --gold-strong:#8a6a14; --gold-soft:rgba(201,162,39,.12);
+  --blue:#3b6ea5; --blue-soft:rgba(59,110,165,.12);
+  --warn:#a04b3c; --warn-soft:rgba(160,75,60,.10);
+  --line:#e2d7bf;
+  --header-bg:rgba(246,241,230,.86);
+  --shadow:0 6px 24px rgba(60,45,10,.06);
+  --shadow-h:0 14px 34px rgba(60,45,10,.12);
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1512; --bg-alt:#101b16; --card:#15221c;
+  --ink:#ece5d3; --muted:#a89f8a;
+  --emerald:#3fa08c; --emerald-2:#0a3d33;
+  --emerald-soft:rgba(63,160,140,.14);
+  --gold:#d4af5a; --gold-strong:#e3c06a; --gold-soft:rgba(212,175,90,.12);
+  --blue:#7fb3e8; --blue-soft:rgba(127,179,232,.12);
+  --warn:#e08a72; --warn-soft:rgba(224,138,114,.12);
+  --line:#26382f;
+  --header-bg:rgba(13,21,18,.86);
+  --shadow:0 6px 24px rgba(0,0,0,.3);
+  --shadow-h:0 14px 34px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--ink);
+  line-height:1.95; overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+::selection{background:var(--gold);color:#241d08}
+h1,h2,h3,h4{line-height:1.55}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{font-family:inherit}
+img,svg{display:block}
+.container{max-width:1120px;margin-inline:auto;padding-inline:22px}
+section{padding-block:88px;scroll-margin-top:84px}
+section.alt{background:var(--bg-alt)}
+.skip{position:absolute;top:-60px;inset-inline-start:16px;background:var(--emerald);color:#fff;padding:8px 18px;border-radius:0 0 12px 12px;z-index:2000;transition:top .3s}
+.skip:focus{top:0}
+
+/* ---------- نوار پیشرفت ---------- */
+#progressBar{position:fixed;top:0;left:0;right:0;height:3px;width:0;z-index:1200;
+  background:linear-gradient(90deg,var(--gold),var(--emerald));transition:width .1s linear}
+
+/* ---------- هدر ---------- */
+#header{position:fixed;top:0;inset-inline:0;z-index:1000;
+  background:var(--header-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .3s, box-shadow .3s}
+#header.scrolled{border-color:var(--line);box-shadow:var(--shadow)}
+.nav{display:flex;align-items:center;gap:14px;height:66px}
+.brand{font-weight:900;font-size:1.12rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-mark{font-family:'Amiri',serif;color:var(--gold);font-size:1.6rem;line-height:1}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto}
+.nav-links a{padding:8px 12px;border-radius:10px;font-size:.9rem;font-weight:600;color:var(--muted);transition:.25s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:var(--gold-soft)}
+.nav-links a.active{color:var(--emerald);background:var(--emerald-soft)}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.25s;flex-shrink:0}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold-strong);transform:rotate(15deg)}
+.icon-btn svg{width:18px;height:18px}
+html[data-theme="light"] .i-sun{display:none}
+html[data-theme="dark"] .i-moon{display:none}
+.menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);
+  cursor:pointer;place-items:center;gap:0;flex-shrink:0}
+.menu-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;margin:2.5px auto;transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- هیرو ---------- */
+.hero{position:relative;text-align:center;color:#f3ecd9;overflow:hidden;
+  padding:160px 0 96px;
+  background:radial-gradient(1100px 560px at 50% -10%,rgba(212,175,90,.28),transparent 60%),
+             linear-gradient(160deg,#0b3d33,#0d5c4d 55%,#0a4a3e)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.9;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af5a' stroke-opacity='.14'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+.hero::after{content:"۞";position:absolute;font-family:'Amiri',serif;font-size:22rem;line-height:1;
+  color:var(--gold);opacity:.06;bottom:-90px;inset-inline-start:-50px;pointer-events:none}
+.hero-inner{position:relative;z-index:1}
+.bismillah{font-family:'Amiri',serif;color:#e8c877;font-size:1.25rem;opacity:.92;margin-bottom:20px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border-radius:999px;
+  border:1px solid rgba(232,200,119,.4);background:rgba(0,0,0,.16);color:#e8c877;font-size:.9rem}
+.hero-title{font-family:'Amiri',serif;font-weight:700;font-size:clamp(3.2rem,9vw,5.6rem);
+  margin:18px 0 4px;color:#f7f0dd;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero-sub{max-width:660px;margin:14px auto 0;color:#d9d2bd;font-size:clamp(1rem,2vw,1.13rem);line-height:2.15}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+.hstat{min-width:132px;padding:16px 22px;border-radius:16px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(232,200,119,.28);backdrop-filter:blur(4px)}
+.hstat b{display:block;font-size:1.9rem;font-weight:900;color:#e8c877;font-variant-numeric:tabular-nums}
+.hstat span{font-size:.85rem;color:#cfc8b2}
+.hero-cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 32px;border-radius:999px;font-weight:700;font-size:1rem;border:1px solid transparent;
+  cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.3s}
+.btn-gold{background:linear-gradient(135deg,#e8c877,#c9a227);color:#2a2410;box-shadow:0 8px 24px rgba(201,162,39,.35)}
+.btn-gold:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.btn-ghost{border-color:rgba(232,200,119,.55);color:#e8c877;background:transparent}
+.btn-ghost:hover{background:rgba(232,200,119,.14);transform:translateY(-3px)}
+.scroll-hint{margin-top:48px;color:#cfc8b2;display:inline-block;animation:bob 2.2s ease-in-out infinite}
+.scroll-hint svg{width:26px;height:26px;margin-inline:auto}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+
+/* ---------- سربرگ بخش‌ها ---------- */
+.section-head{text-align:center;margin-bottom:46px}
+.kicker{color:var(--gold-strong);font-weight:800;font-size:.92rem;letter-spacing:.4px}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem);font-weight:800;margin-top:6px}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin-top:12px;font-size:1rem}
+.orn::before,.orn::after{content:"";height:1px;width:72px}
+.orn::before{background:linear-gradient(to left,transparent,var(--gold))}
+.orn::after{background:linear-gradient(to right,transparent,var(--gold))}
+.lead{font-size:1.06rem;color:var(--muted);max-width:840px;margin-inline:auto;text-align:center}
+
+/* ---------- کارت‌ها و گرید ---------- */
+.grid{display:grid;gap:22px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;
+  box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s,background .4s,border-color .4s}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-h)}
+.card h3{font-size:1.08rem;margin-bottom:8px}
+.card p{font-size:.93rem;color:var(--muted)}
+.icon-wrap{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:var(--emerald-soft);color:var(--emerald);margin-bottom:16px}
+.icon-wrap svg{width:26px;height:26px}
+.icon-wrap.gold{background:var(--gold-soft);color:var(--gold-strong)}
+
+/* ---------- نقل‌قول ---------- */
+.quote{position:relative;background:var(--gold-soft);border:1px solid var(--line);
+  border-inline-start:4px solid var(--gold);border-radius:14px;padding:22px 24px;margin-top:18px}
+.quote-text{font-family:'Amiri','Vazirmatn',serif;font-size:1.42rem;line-height:2.15;padding-inline-end:34px}
+.quote-src{display:inline-block;margin-top:10px;font-size:.84rem;color:var(--gold-strong);font-weight:800}
+.quote-note{font-size:.9rem;color:var(--muted);margin-top:8px}
+.copy-btn{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border-radius:10px;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.copy-btn:hover{color:var(--gold-strong);border-color:var(--gold)}
+.copy-btn svg{width:15px;height:15px}
+
+/* ---------- چیپ و لیست ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:6px 14px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line);font-size:.85rem}
+.check li{position:relative;padding-inline-start:36px;margin-bottom:12px;font-size:.96rem}
+.check li::before{content:"✓";position:absolute;inset-inline-start:0;top:5px;width:24px;height:24px;border-radius:50%;
+  background:var(--emerald-soft);color:var(--emerald);display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.callout{border:1px dashed var(--gold);background:var(--gold-soft);border-radius:16px;padding:20px 24px;margin-top:28px;
+  display:flex;gap:14px;align-items:flex-start;font-size:.97rem}
+.callout .star{color:var(--gold);font-size:1.3rem;line-height:1.6;flex-shrink:0}
+.note{font-size:.85rem;color:var(--muted);margin-top:16px}
+
+/* ---------- گردآورنده ---------- */
+.compiler-grid{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start}
+.profile{text-align:center}
+.avatar{width:112px;height:112px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%,#177a63,#0a4a3e);border:3px solid var(--gold);
+  color:#f4e9c8;font-family:'Amiri',serif;font-size:2rem;box-shadow:0 10px 26px rgba(10,74,62,.35)}
+.profile h3{font-size:1.25rem}
+.profile .laqab{color:var(--gold-strong);font-size:.88rem;font-weight:700;margin-bottom:14px}
+.p-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:.92rem;text-align:start}
+.p-row:last-child{border-bottom:0}
+.p-row dt{color:var(--muted);flex-shrink:0}
+.p-row dd{font-weight:700;text-align:end}
+.mini-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;position:relative}
+.mini-tl::before{content:"";position:absolute;top:13px;inset-inline:9%;height:2px;background:var(--line)}
+.mt{text-align:center;padding-top:30px;position:relative}
+.mt::before{content:"";position:absolute;top:7px;inset-inline-start:50%;transform:translateX(50%);
+  width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--gold-soft)}
+.mt b{display:block;color:var(--emerald);font-size:1.05rem}
+.mt span{font-size:.83rem;color:var(--muted)}
+
+/* ---------- ساختار ---------- */
+.stat-card{text-align:center}
+.stat-card .icon-wrap{margin-inline:auto}
+.stat-num{font-size:3rem;font-weight:900;color:var(--emerald);font-variant-numeric:tabular-nums;line-height:1.3}
+.stat-label{color:var(--gold-strong);font-weight:800;margin-bottom:10px}
+.stat-card .chips{justify-content:center}
+
+/* ---------- آکاردئون ---------- */
+.acc{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.acc-item + .acc-item{border-top:1px solid var(--line)}
+.acc-head{width:100%;display:flex;align-items:center;gap:14px;padding:20px 24px;background:none;border:0;
+  cursor:pointer;font-weight:800;font-size:1.06rem;color:var(--ink);text-align:start;transition:background .25s}
+.acc-head:hover{background:var(--gold-soft)}
+.acc-num{width:38px;height:38px;border-radius:50%;background:var(--emerald);color:#f3ecd9;
+  display:grid;place-items:center;font-size:.9rem;flex-shrink:0}
+.chev{margin-inline-start:auto;color:var(--gold);transition:transform .35s;flex-shrink:0}
+.chev svg{width:18px;height:18px}
+.acc-item.open .chev{transform:rotate(180deg)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.acc-body{overflow:hidden}
+.acc-inner{padding:2px 24px 26px}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+html:not(.js) .acc-panel{grid-template-rows:1fr}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.duo-card{border-radius:14px;padding:18px 20px;font-size:.93rem;border:1px solid var(--line)}
+.duo-card b{display:block;margin-bottom:6px}
+.duo-good{background:var(--emerald-soft)} .duo-good b{color:var(--emerald)}
+.duo-bad{background:var(--warn-soft)} .duo-bad b{color:var(--warn)}
+
+/* ---------- گنجینه حکمت ---------- */
+.wisdom-box{margin-top:34px;border-radius:20px;padding:38px 30px;text-align:center;color:#f3ecd9;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0d5c4d,#0a4a3e)}
+.wisdom-box::before{content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af5a' stroke-opacity='.12'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E")}
+.wisdom-box > *{position:relative}
+.wisdom-title{color:#e8c877;font-weight:800;font-size:.95rem;margin-bottom:14px}
+#wisdomWrap{min-height:110px;display:grid;place-items:center}
+.wisdom-text{font-family:'Amiri','Vazirmatn',serif;font-size:1.55rem;line-height:2.2;max-width:720px}
+.wisdom-src{color:#e8c877;font-weight:800;margin-top:10px;font-size:.9rem}
+#wisdomBtn{margin-top:22px}
+.swap{animation:fadeSlide .55s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- جدول ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th{background:var(--emerald);color:#f6efdc;padding:14px 18px;font-size:.93rem;text-align:start;white-space:nowrap}
+html[data-theme="dark"] th{background:var(--emerald-2)}
+td{padding:14px 18px;border-top:1px solid var(--line);font-size:.93rem}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:var(--gold-soft)}
+.badge{display:inline-block;padding:4px 13px;border-radius:999px;font-size:.79rem;font-weight:800;white-space:nowrap}
+.b-k{background:var(--emerald-soft);color:var(--emerald)}
+.b-n{background:var(--gold-soft);color:var(--gold-strong)}
+.b-h{background:var(--blue-soft);color:var(--blue)}
+
+/* ---------- مسیر مطالعه ---------- */
+.path{position:relative;max-width:780px;margin-inline:auto}
+.path::before{content:"";position:absolute;inset-inline-start:21px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(var(--gold),var(--emerald))}
+.step{position:relative;padding-inline-start:72px;margin-bottom:24px}
+.step:last-child{margin-bottom:0}
+.step-num{position:absolute;inset-inline-start:0;top:4px;width:44px;height:44px;border-radius:50%;
+  background:var(--card);border:2px solid var(--gold);color:var(--gold-strong);
+  display:grid;place-items:center;font-weight:900;font-size:1.05rem;box-shadow:0 0 0 6px var(--bg)}
+.step-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow);transition:transform .3s}
+.step-card:hover{transform:translateX(-5px)}
+.step-card h3{font-size:1.06rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step-card p{color:var(--muted);font-size:.92rem;margin-top:6px}
+
+/* ---------- زاویه‌ها ---------- */
+.angle{border-top:4px solid var(--gold);position:relative;overflow:hidden}
+.angle .angle-no{position:absolute;top:6px;inset-inline-end:16px;font-size:3.4rem;font-weight:900;color:var(--gold);opacity:.13;line-height:1.4}
+
+/* ---------- فوتر ---------- */
+footer{background:linear-gradient(160deg,#0b3d33,#0a4a3e);color:#d9d2bd;text-align:center;padding:52px 0 34px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d4af5a' stroke-opacity='.08'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3C/g%3E%3C/svg%3E")}
+footer .container{position:relative}
+.foot-orn{font-family:'Amiri',serif;color:#e8c877;font-size:1.9rem;margin-bottom:10px}
+footer h3{color:#f3ecd9;font-size:1.15rem;margin-bottom:10px}
+footer p{font-size:.86rem;max-width:720px;margin-inline:auto;opacity:.85}
+.foot-line{height:1px;background:rgba(232,200,119,.25);margin:24px auto 16px;max-width:420px}
+.foot-small{font-size:.8rem;opacity:.7}
+
+/* ---------- دکمه بالا / توست ---------- */
+#toTop{position:fixed;bottom:24px;inset-inline-end:24px;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--gold);background:var(--card);color:var(--gold-strong);cursor:pointer;z-index:900;
+  display:grid;place-items:center;box-shadow:var(--shadow-h);opacity:0;visibility:hidden;transform:translateY(14px);transition:.35s}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop svg{width:18px;height:18px}
+#toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);
+  padding:10px 24px;border-radius:999px;font-size:.9rem;font-weight:700;z-index:1300;opacity:0;visibility:hidden;transition:.35s;box-shadow:var(--shadow-h)}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- ظهور هنگام اسکرول ---------- */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- واکنش‌گرایی ---------- */
+@media (max-width:1000px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .compiler-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .menu-btn{display:grid}
+  .nav-links{position:absolute;top:66px;inset-inline:0;flex-direction:column;background:var(--card);
+    border-bottom:1px solid var(--line);padding:12px 22px 18px;gap:2px;box-shadow:var(--shadow-h);
+    opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s;margin-inline-start:0}
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:12px 14px;font-size:1rem}
+  #themeToggle{margin-inline-start:auto}
+}
+@media (max-width:640px){
+  section{padding-block:64px}
+  .g4,.g3,.g2,.duo{grid-template-columns:1fr}
+  .mini-tl{grid-template-columns:repeat(2,1fr);gap:22px 10px}
+  .mini-tl::before{display:none}
+  .hstat{min-width:118px;padding:12px 16px}
+  .hero{padding:130px 0 72px}
+  .step{padding-inline-start:60px}
+  .quote-text{font-size:1.25rem}
+  .wisdom-text{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+<noscript><style>.acc-panel{grid-template-rows:1fr!important}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#intro">پرش به محتوا</a>
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ================= هدر ================= -->
+<header id="header">
+  <nav class="container nav" aria-label="ناوبری اصلی">
+    <a class="brand" href="#hero"><span class="brand-mark">۞</span> نهج‌البلاغه</a>
+    <ul id="navLinks" class="nav-links">
+      <li><a href="#intro">معرفی</a></li>
+      <li><a href="#compiler">گردآورنده</a></li>
+      <li><a href="#structure">ساختار</a></li>
+      <li><a href="#themes">موضوعات</a></li>
+      <li><a href="#selection">گزیده متون</a></li>
+      <li><a href="#authenticity">اعتبار</a></li>
+      <li><a href="#path">مسیر مطالعه</a></li>
+    </ul>
+    <button id="themeToggle" class="icon-btn" aria-label="تغییر حالت روشن/تاریک">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <button id="menuBtn" class="menu-btn" aria-label="باز و بسته کردن منو" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= هیرو ================= -->
+<section id="hero" class="hero">
+  <div class="container hero-inner">
+    <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِیمِ</p>
+    <span class="hero-badge">✦ میراث مکتوب امام علی (ع)</span>
+    <h1 class="hero-title">نهج‌البلاغه</h1>
+    <p class="hero-sub">
+      راهِ بلاغت؛ گزیده‌ای از خطبه‌ها، نامه‌ها و حکمت‌های امام علی (ع) به کوشش سید رضی —
+      اثری در قلهٔ ادبیات عرب و اندیشهٔ اسلامی، دربارهٔ خدا، انسان، عدالت، قدرت، عقل و زندگی.
+    </p>
+    <div class="hero-stats">
+      <div class="hstat"><b class="count" data-target="241">۰</b><span>خطبه</span></div>
+      <div class="hstat"><b class="count" data-target="79">۰</b><span>نامه</span></div>
+      <div class="hstat"><b class="count" data-target="480">۰</b><span>حکمت</span></div>
+      <div class="hstat"><b>۴۰۰ ق</b><span>سال گردآوری</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#intro">شروع کاوش ✦</a>
+      <a class="btn btn-ghost" href="#path">مسیر مطالعه</a>
+    </div>
+    <a class="scroll-hint" href="#intro" aria-label="رفتن به بخش معرفی">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ================= معرفی ================= -->
+<section id="intro">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">آشنایی</span>
+      <h2>نهج‌البلاغه چیست؟</h2>
+      <div class="orn">✦</div>
+    </div>
+    <p class="lead reveal">
+      نهج‌البلاغه یکی از تأثیرگذارترین آثار تاریخ اندیشهٔ اسلامی است؛ مجموعه‌ای از سخنان، خطبه‌ها، نامه‌ها و
+      کلمات کوتاه امام علی (ع) که صرفاً دربارهٔ عبادت نیست، بلکه به ماهیت انسان، عدالت، قدرت، حکومت،
+      ثروت، فقر، آزادی، مرگ، عقل و اخلاق می‌پردازد.
+    </p>
+    <div class="grid g4" style="margin-top:44px">
+      <div class="card reveal" style="--d:.05s">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <h3>قلهٔ بلاغت عربی</h3>
+        <p>از نظر ادبی، یکی از برجسته‌ترین آثار زبان عربی؛ الگوی فصاحت و بلاغت برای قرن‌ها.</p>
+      </div>
+      <div class="card reveal" style="--d:.12s">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8M4 7h16"/><path d="M6 7l-3 7a3.2 3.2 0 0 0 6 0z"/><path d="M18 7l-3 7a3.2 3.2 0 0 0 6 0z"/></svg></div>
+        <h3>عدالت و حقوق مردم</h3>
+        <p>بحث‌هایی بنیادین دربارهٔ عدالت، نفی ظلم و تبعیض، و حقوق متقابل مردم و حاکمان.</p>
+      </div>
+      <div class="card reveal" style="--d:.19s">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M3 10h18L12 3z"/></svg></div>
+        <h3>حکومت و مسئولیت</h3>
+        <p>دیدگاه‌هایی دقیق دربارهٔ مدیریت، نظارت بر کارگزاران و مسئولیت‌پذیری حاکمان.</p>
+      </div>
+      <div class="card reveal" style="--d:.26s">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3>فلسفه و اخلاق</h3>
+        <p>پرسش‌های عمیق دربارهٔ هستی، عقل، انسان‌شناسی و رفتار؛ فراتر از یک متن دینی صرف.</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <span class="star">✦</span>
+      <p><b>یک نکتهٔ مهم:</b> نهج‌البلاغه فقط یک کتاب مذهبی نیست؛ می‌توان آن را از زاویهٔ فلسفه، سیاست،
+      جامعه‌شناسی، ادبیات و اخلاق نیز مطالعه کرد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= گردآورنده ================= -->
+<section id="compiler" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">تاریخچه</span>
+      <h2>گردآورندهٔ کتاب: سید رضی</h2>
+      <div class="orn">✦</div>
+    </div>
+    <div class="compiler-grid">
+      <div class="card profile reveal">
+        <div class="avatar">رضی</div>
+        <h3>شریف رضی</h3>
+        <p class="laqab">ابوالحسن، سیّد رضی</p>
+        <dl>
+          <div class="p-row"><dt>نام کامل</dt><dd>محمد بن حسین موسوی</dd></div>
+          <div class="p-row"><dt>تولد</dt><dd>۳۵۹ هجری قمری — بغداد</dd></div>
+          <div class="p-row"><dt>وفات</dt><dd>۴۰۶ هجری قمری</dd></div>
+          <div class="p-row"><dt>حوزهٔ فعالیت</dt><dd>ادبیات عرب، علوم دینی، گردآوری متون</dd></div>
+          <div class="p-row"><dt>جایگاه</dt><dd>دانشمند شیعهٔ قرن چهارم هجری</dd></div>
+        </dl>
+      </div>
+      <div class="reveal" style="--d:.1s">
+        <div class="card">
+          <h3>گردآورنده، نه نویسنده</h3>
+          <p style="margin-top:8px">
+            نکتهٔ مهم این است که سید رضی نویسندهٔ این سخنان نیست؛ او گردآورنده‌ای گزینش‌گر است که
+            سخنان و نامه‌های منسوب به امام علی (ع) را از منابع گوناگون برگزید و در سه بخش
+            خطبه‌ها، نامه‌ها و حکمت‌ها سامان داد. معیار گزینش او، اوج بلاغت و عمق معنا بود؛
+            از همین‌رو نام کتاب را «نهج‌البلاغه» (راه بلاغت) نهاد.
+          </p>
+          <p style="margin-top:12px">
+            تکمیل کتاب در <b>رجب سال ۴۰۰ هجری</b> انجام شد؛ یعنی حدود <b>۳۶۰ سال (سه و نیم قرن)</b>
+            پس از شهادت امام علی (ع) در سال ۴۰ هجری. این فاصلهٔ زمانی، یکی از محورهای مهم
+            بحث دربارهٔ اعتبار تاریخی برخی فرازهای کتاب است.
+          </p>
+        </div>
+        <div class="mini-tl">
+          <div class="mt"><b>۴۰ ق</b><span>شهادت امام علی (ع)</span></div>
+          <div class="mt"><b>۳۵۹ ق</b><span>تولد سید رضی در بغداد</span></div>
+          <div class="mt"><b>۴۰۰ ق</b><span>تکمیل نهج‌البلاغه</span></div>
+          <div class="mt"><b>۴۰۶ ق</b><span>درگذشت سید رضی</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ساختار ================= -->
+<section id="structure">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">معماری کتاب</span>
+      <h2>ساختار سه‌گانهٔ نهج‌البلاغه</h2>
+      <div class="orn">✦</div>
+    </div>
+    <div class="grid g3">
+      <div class="card stat-card reveal" style="--d:.05s">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
+        <div class="stat-num"><span class="count" data-target="241">۰</span></div>
+        <div class="stat-label">خطبه</div>
+        <p>سخنرانی‌هایی دربارهٔ خداشناسی، آفرینش جهان، عدالت، دنیا، مرگ، حکومت و مسائل اجتماعی.</p>
+        <div class="chips"><span class="chip">آفرینش (۱)</span><span class="chip">شقشقیه (۳)</span><span class="chip">متقین (۱۹۳)</span></div>
+      </div>
+      <div class="card stat-card reveal" style="--d:.15s">
+        <div class="icon-wrap gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+        <div class="stat-num"><span class="count" data-target="79">۰</span></div>
+        <div class="stat-label">نامه</div>
+        <p>نامه‌هایی به فرمانداران، حاکمان، دوستان و دیگران؛ دربارهٔ مدیریت حکومت، روابط سیاسی، حقوق مردم و مسئولیت حاکمان.</p>
+        <div class="chips"><span class="chip">نامه ۳۱</span><span class="chip">نامه ۴۵</span><span class="chip">عهدنامهٔ مالک (۵۳)</span></div>
+      </div>
+      <div class="card stat-card reveal" style="--d:.25s">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+        <div class="stat-num"><span class="count" data-target="480">۰</span></div>
+        <div class="stat-label">حکمت</div>
+        <p>جملات کوتاه و عمیق دربارهٔ عقل، زندگی، دوستی، اخلاق، دانش و رفتار انسان.</p>
+        <div class="chips"><span class="chip">حکمت ۲۱</span><span class="chip">حکمت ۳۸</span><span class="chip">حکمت ۸۱</span></div>
+      </div>
+    </div>
+    <p class="note reveal" style="text-align:center">✦ آمار و شماره‌ها بر پایهٔ نسخهٔ رایج صبحی صالح است؛ در نسخه‌ها و ترجمه‌های دیگر ممکن است اندکی متفاوت باشد.</p>
+  </div>
+</section>
+
+<!-- ================= موضوعات ================= -->
+<section id="themes" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">اندیشه</span>
+      <h2>موضوعات فلسفی و فکری</h2>
+      <div class="orn">✦</div>
+    </div>
+
+    <div class="acc reveal">
+      <!-- الف -->
+      <div class="acc-item open">
+        <button class="acc-head" aria-expanded="true">
+          <span class="acc-num">الف</span> شناخت انسان
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-panel"><div class="acc-body"><div class="acc-inner">
+          <p>یکی از موضوعات محوری نهج‌البلاغه، شناخت انسان و تناقض‌های درونی اوست. در این کتاب دربارهٔ ویژگی‌هایی چون:</p>
+          <div class="chips">
+            <span class="chip">غرور و خودخواهی</span><span class="chip">طمع و حرص</span>
+            <span class="chip">ترس و شجاعت</span><span class="chip">عقل و نادانی</span>
+            <span class="chip">آگاهی و جهل</span><span class="chip">تأثیر محیط بر رفتار</span>
+          </div>
+          <div class="quote">
+            <button class="copy-btn" aria-label="کپی متن حکمت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <p class="quote-text">«ارزش هر کس به چیزی است که آن را نیکو می‌داند و انجام می‌دهد.»</p>
+            <span class="quote-src">— حکمت ۸۱</span>
+          </div>
+          <p class="quote-note">این جمله انسان را به سنجش ارزش‌های واقعی خود دعوت می‌کند: آنچه می‌پسندد، می‌آموزد و نیکو انجام می‌دهد — نه ثروت و عنوان و ظاهر.</p>
+        </div></div></div>
+      </div>
+      <!-- ب -->
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">
+          <span class="acc-num">ب</span> عدالت و حکومت
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-panel"><div class="acc-body"><div class="acc-inner">
+          <p>نامهٔ ۵۳، معروف به <b>عهدنامهٔ مالک اشتر</b>، از مشهورترین متون سیاسی و مدیریتی در ادبیات اسلامی است و به این موضوعات می‌پردازد:</p>
+          <ul class="check" style="margin-top:14px">
+            <li>رفتار عادلانه با مردم</li>
+            <li>جلوگیری از فساد مسئولان</li>
+            <li>انتخاب افراد شایسته برای مدیریت</li>
+            <li>توجه به طبقات ضعیف جامعه</li>
+            <li>نظارت بر عملکرد کارگزاران</li>
+            <li>جلوگیری از تبعیض و ظلم</li>
+          </ul>
+          <div class="quote">
+            <button class="copy-btn" aria-label="کپی متن فراز"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <p class="quote-text">«مردم دو دسته‌اند: یا برادر دینی تو هستند یا در آفرینش همانند تو.»</p>
+            <span class="quote-src">— نامه ۵۳ (عهدنامهٔ مالک اشتر)</span>
+          </div>
+          <p class="quote-note">این عبارت بیانگر نوعی نگاه انسانی به حقوق افراد، فارغ از تفاوت‌های اعتقادی است.</p>
+        </div></div></div>
+      </div>
+      <!-- ج -->
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">
+          <span class="acc-num">ج</span> دنیا و زندگی
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-panel"><div class="acc-body"><div class="acc-inner">
+          <p>دنیا در نهج‌البلاغه به‌خودی‌خود بد معرفی نمی‌شود؛ آنچه نکوهش می‌شود، <b>دلبستگی افراطی</b> به ثروت، مقام و لذت‌های زودگذر است. کتاب میان دو مفهوم تفاوت می‌گذارد:</p>
+          <div class="duo">
+            <div class="duo-card duo-good"><b>✓ پذیرفته</b>استفاده از امکانات زندگی و تلاش برای پیشرفت؛ دنیا به‌عنوان ابزار و مزرعهٔ آخرت.</div>
+            <div class="duo-card duo-bad"><b>✕ نکوهیده</b>تبدیل ثروت و قدرت به هدف نهایی زندگی؛ اسیر شدن در دلبستگی‌های زودگذر.</div>
+          </div>
+        </div></div></div>
+      </div>
+      <!-- د -->
+      <div class="acc-item">
+        <button class="acc-head" aria-expanded="false">
+          <span class="acc-num">د</span> عقل و دانش
+          <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+        </button>
+        <div class="acc-panel"><div class="acc-body"><div class="acc-inner">
+          <p>یکی از محورهای مهم کتاب، جایگاه عقل در زندگی انسان است. در حکمت‌های نهج‌البلاغه بارها به اهمیت تفکر، تجربه، یادگیری و کنترل احساسات اشاره شده است:</p>
+          <div class="quote">
+            <button class="copy-btn" aria-label="کپی متن حکمت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+            <p class="quote-text">«زبان عاقل پشت قلب اوست و قلب نادان پشت زبان او.»</p>
+            <span class="quote-src">— حکمت ۳۸ (صبحی صالح؛ در ترجمهٔ دشتی: حکمت ۴۰)</span>
+          </div>
+          <p class="quote-note">انسان خردمند پیش از سخن گفتن فکر می‌کند؛ اما انسان نادان ممکن است ابتدا حرف بزند و بعد به پیامدهای آن بیندیشد.</p>
+        </div></div></div>
+      </div>
+    </div>
+
+    <!-- گنجینه حکمت -->
+    <div class="wisdom-box reveal">
+      <p class="wisdom-title">✦ گنجینهٔ حکمت — هر بار، درسی تازه ✦</p>
+      <div id="wisdomWrap">
+        <div>
+          <p class="wisdom-text" id="wisdomText">«ارزش هر کس به چیزی است که آن را نیکو می‌داند و انجام می‌دهد.»</p>
+          <p class="wisdom-src" id="wisdomSrc">— حکمت ۸۱</p>
+        </div>
+      </div>
+      <button id="wisdomBtn" class="btn btn-gold">✦ حکمتی دیگر</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= گزیده متون ================= -->
+<section id="selection">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">نقشهٔ راه</span>
+      <h2>مهم‌ترین بخش‌ها برای مطالعه</h2>
+      <div class="orn">✦</div>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead>
+          <tr><th>نوع</th><th>شماره</th><th>عنوان</th><th>موضوع</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge b-k">خطبه</span></td><td>۱</td><td>آفرینش و خداشناسی</td><td>فلسفهٔ آفرینش</td></tr>
+          <tr><td><span class="badge b-k">خطبه</span></td><td>۳</td><td>شقشقیه</td><td>تاریخ خلافت</td></tr>
+          <tr><td><span class="badge b-k">خطبه</span></td><td>۸۰</td><td>دربارهٔ زنان</td><td>دیدگاه تاریخی و اجتماعی؛ نیازمند بررسی در بستر زمان</td></tr>
+          <tr><td><span class="badge b-k">خطبه</span></td><td>۱۹۳</td><td>متقین (همّام)</td><td>ویژگی‌های انسان پرهیزکار</td></tr>
+          <tr><td><span class="badge b-n">نامه</span></td><td>۳۱</td><td>وصیت به امام حسن (ع)</td><td>تربیت، زندگی و اخلاق</td></tr>
+          <tr><td><span class="badge b-n">نامه</span></td><td>۴۵</td><td>نامه به عثمان بن حنیف</td><td>ساده‌زیستی مسئولان</td></tr>
+          <tr><td><span class="badge b-n">نامه</span></td><td>۵۳</td><td>عهدنامهٔ مالک اشتر</td><td>سیاست و مدیریت</td></tr>
+          <tr><td><span class="badge b-h">حکمت</span></td><td>۸۱</td><td>ارزش انسان</td><td>شناخت ارزش‌های فردی</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note reveal">✦ شماره‌ها بر پایهٔ نسخهٔ صبحی صالح است. در نسخه‌های دیگر (فیض‌الاسلام، ترجمهٔ دشتی و…) برخی شماره‌ها متفاوت‌اند؛
+    مثلاً حکمت «زبان عاقل پشت قلب اوست» در نسخهٔ صبحی صالح ۳۸ و در ترجمهٔ دشتی ۴۰ است.</p>
+  </div>
+</section>
+
+<!-- ================= اعتبار ================= -->
+<section id="authenticity" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">نگاه پژوهشی</span>
+      <h2>آیا همهٔ مطالب از نظر تاریخی معتبرند؟</h2>
+      <div class="orn">✦</div>
+    </div>
+    <p class="lead reveal">
+      نهج‌البلاغه یک <b>مجموعهٔ گردآوری‌شده</b> است، نه کتابی حدیثی که برای تک‌تک عبارات آن سند کامل
+      ارائه شده باشد. برای مطالعهٔ تاریخی و علمی، توجه به این نکات ضروری است:
+    </p>
+    <div class="grid g2" style="margin-top:36px">
+      <div class="card reveal" style="--d:.05s">
+        <ul class="check">
+          <li>برخی خطبه‌ها و نامه‌ها در منابع تاریخیِ کهن‌تر از نهج‌البلاغه نیز نقل شده‌اند.</li>
+          <li>دربارهٔ انتساب برخی مطالب، میان پژوهشگران اختلاف‌نظر وجود دارد.</li>
+        </ul>
+      </div>
+      <div class="card reveal" style="--d:.15s">
+        <ul class="check">
+          <li>پژوهشگران شیعه و اهل سنت دربارهٔ اعتبار بعضی بخش‌ها دیدگاه‌های متفاوتی دارند.</li>
+          <li>بدون بررسی سند و منابع تاریخی، نمی‌توان همهٔ مطالب را با قطعیت به امام علی (ع) نسبت داد.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <span class="star">✦</span>
+      <p>این ملاحظات <b>از ارزش ادبی و فکری کتاب نمی‌کاهد</b>؛ اما برای مطالعهٔ تاریخی و علمی باید جدی گرفته شود.
+      ارزش بلاغی و اندیشه‌ای یک متن، پرسشی جدا از پرسشِ انتساب تاریخی آن است.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= مسیر مطالعه ================= -->
+<section id="path">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">پیشنهاد عملی</span>
+      <h2>مسیر مطالعهٔ نهج‌البلاغه</h2>
+      <div class="orn">✦</div>
+    </div>
+    <div class="path">
+      <div class="step reveal">
+        <span class="step-num">۱</span>
+        <div class="step-card">
+          <h3>حکمت‌های کوتاه <span class="badge b-h">شروع سبک</span></h3>
+          <p>برای آشنایی با نوع تفکر و نگاه کتاب به زندگی؛ روزی چند حکمت، بدون فشار.</p>
+        </div>
+      </div>
+      <div class="step reveal" style="--d:.08s">
+        <span class="step-num">۲</span>
+        <div class="step-card">
+          <h3>نامهٔ ۳۱ <span class="badge b-n">وصیت به امام حسن (ع)</span></h3>
+          <p>بررسی دیدگاه‌های تربیتی، اخلاقی و فلسفی؛ یکی از انسانی‌ترین متن‌های کتاب.</p>
+        </div>
+      </div>
+      <div class="step reveal" style="--d:.16s">
+        <span class="step-num">۳</span>
+        <div class="step-card">
+          <h3>خطبهٔ متقین <span class="badge b-k">خطبه ۱۹۳ — همّام</span></h3>
+          <p>شناخت تصویری که کتاب از انسان آرمانی و پرهیزکار ارائه می‌دهد.</p>
+        </div>
+      </div>
+      <div class="step reveal" style="--d:.24s">
+        <span class="step-num">۴</span>
+        <div class="step-card">
+          <h3>نامهٔ ۵۳ <span class="badge b-n">عهدنامهٔ مالک اشتر</span></h3>
+          <p>مطالعهٔ عمیق سیاست، عدالت و مدیریت جامعه؛ منشور حکومت‌داری در ادبیات اسلامی.</p>
+        </div>
+      </div>
+      <div class="step reveal" style="--d:.32s">
+        <span class="step-num">۵</span>
+        <div class="step-card">
+          <h3>خطبهٔ شقشقیه <span class="badge b-k">خطبه ۳</span></h3>
+          <p>بررسی روایت تاریخی مسئلهٔ خلافت؛ همراه با نگاه انتقادی و توجه به بحث اسناد.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= زاویه‌های مطالعه ================= -->
+<section id="angles" class="alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">فراتر از خواندن</span>
+      <h2>سه زاویه برای نقد و بررسی</h2>
+      <div class="orn">✦</div>
+    </div>
+    <div class="grid g3">
+      <div class="card angle reveal" style="--d:.05s">
+        <span class="angle-no">۰۱</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3>فلسفی</h3>
+        <p>آیا دیدگاه‌های کتاب دربارهٔ انسان، جهان، عقل و هستی، امروز هم قابل دفاع‌اند؟</p>
+      </div>
+      <div class="card angle reveal" style="--d:.15s">
+        <span class="angle-no">۰۲</span>
+        <div class="icon-wrap gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M3 10h18L12 3z"/></svg></div>
+        <h3>سیاسی و تاریخی</h3>
+        <p>آیا الگوی حکومتی مطرح‌شده در دنیای واقعی اجراپذیر است؟ روایت‌های تاریخی کتاب چه اندازه اعتبار دارند؟</p>
+      </div>
+      <div class="card angle reveal" style="--d:.25s">
+        <span class="angle-no">۰۳</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.8-9.7-9.2A5.6 5.6 0 0 1 12 6.2a5.6 5.6 0 0 1 9.7 5.6C19.5 16.2 12 21 12 21z"/></svg></div>
+        <h3>اخلاقی و روان‌شناختی</h3>
+        <p>آیا توصیه‌های کتاب دربارهٔ غرور، خشم، طمع، قدرت و روابط انسانی با شناخت امروزی ما از انسان هم‌خوان است؟</p>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <span class="star">✦</span>
+      <p>این سه زاویه کمک می‌کنند نهج‌البلاغه را صرفاً با نگاه اعتقادی نخوانیم؛
+      بلکه آن را به‌عنوان <b>یک اثر فکری و تاریخی</b> نیز نقد و بررسی کنیم.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= فوتر ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-orn">۞</div>
+    <h3>نهج‌البلاغه — راه بلاغت</h3>
+    <p>
+      این صفحه محتوایی آموزشی و فرهنگی برای آشنایی با نهج‌البلاغه است.
+      شمارهٔ خطبه‌ها، نامه‌ها و حکمت‌ها بر پایهٔ نسخهٔ رایج صبحی صالح
+      (۲۴۱ خطبه، ۷۹ نامه، ۴۸۰ حکمت) است و در نسخه‌ها و ترجمه‌های دیگر ممکن است اندکی متفاوت باشد.
+      ترجمهٔ فرازها آزاد و مفهومی است.
+    </p>
+    <div class="foot-line"></div>
+    <p class="foot-small">ساخته‌شده برای مطالعه و پژوهش ✦ زمستان ۱۴۰۵</p>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="بازگشت به بالا">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $  = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var fa = function(n){ return Number(n).toLocaleString('fa-IR'); };
+
+  /* ---------- تم ---------- */
+  $('#themeToggle').addEventListener('click', function(){
+    var cur  = document.documentElement.getAttribute('data-theme');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('nb-theme', next); }catch(e){}
+  });
+
+  /* ---------- منوی موبایل ---------- */
+  var menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+  function closeMenu(){
+    menuBtn.classList.remove('open');
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded','false');
+  }
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  $$('.nav-links a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeMenu(); });
+
+  /* ---------- اسکرول: پیشرفت، هدر، دکمه بالا ---------- */
+  var header = $('#header'), bar = $('#progressBar'), toTop = $('#toTop');
+  function onScroll(){
+    var st = window.scrollY || document.documentElement.scrollTop;
+    var h  = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h > 0 ? (st / h) * 100 : 0) + '%';
+    header.classList.toggle('scrolled', st > 10);
+    toTop.classList.toggle('show', st > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  /* ---------- ظهور هنگام اسکرول ---------- */
+  var reveals = $$('.reveal');
+  if('IntersectionObserver' in window){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); ro.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    reveals.forEach(function(el){ ro.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- شمارنده‌ها ---------- */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var dur = 1400, t0 = null;
+    function tick(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fa(Math.round(target * eased));
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var counts = $$('.count');
+  if('IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ animateCount(en.target); co.unobserve(en.target); }
+      });
+    }, {threshold:.5});
+    counts.forEach(function(el){ co.observe(el); });
+  } else {
+    counts.forEach(function(el){ el.textContent = fa(el.getAttribute('data-target')); });
+  }
+
+  /* ---------- آکاردئون (تک‌بازشو) ---------- */
+  $$('.acc-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.acc-item');
+      var wasOpen = item.classList.contains('open');
+      $$('.acc-item.open').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.acc-head').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- توست ---------- */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- کپی نقل‌قول ---------- */
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(e){ reject(e); }
+    });
+  }
+  $$('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var q = btn.closest('.quote').querySelector('.quote-text');
+      var src = btn.closest('.quote').querySelector('.quote-src');
+      var txt = q.textContent.trim() + '\n' + (src ? src.textContent.trim() : '');
+      copyText(txt).then(function(){ toast('در حافظه کپی شد ✓'); })
+                   .catch(function(){ toast('کپی ناموفق بود'); });
+    });
+  });
+
+  /* ---------- حکمت تصادفی ---------- */
+  var wisdoms = [
+    {t:'«ارزش هر کس به چیزی است که آن را نیکو می‌داند و انجام می‌دهد.»', s:'— حکمت ۸۱'},
+    {t:'«زبان عاقل پشت قلب اوست و قلب نادان پشت زبان او.»', s:'— حکمت ۳۸'},
+    {t:'«فرصت‌ها چون ابرها می‌گذرند؛ پس فرصت‌های نیک را غنیمت شمارید.»', s:'— حکمت ۲۱'},
+    {t:'«طمع، بردگیِ جاودان است.»', s:'— حکمت ۱۸۰'},
+    {t:'«مردم سه دسته‌اند: دانشمندی الهی، آموزنده‌ای بر راه رستگاری، و گروهی که به دنبال هر بانگی می‌روند و با هر بادی می‌گردند.»', s:'— حکمت ۱۴۷ (بخشی از سخن به کمیل بن زیاد)'}
+  ];
+  var wIdx = 0, wText = $('#wisdomText'), wSrc = $('#wisdomSrc'), wWrap = $('#wisdomWrap');
+  $('#wisdomBtn').addEventListener('click', function(){
+    var next;
+    do { next = Math.floor(Math.random() * wisdoms.length); } while(next === wIdx && wisdoms.length > 1);
+    wIdx = next;
+    wText.textContent = wisdoms[wIdx].t;
+    wSrc.textContent  = wisdoms[wIdx].s;
+    wWrap.classList.remove('swap');
+    void wWrap.offsetWidth; /* ری‌استارت انیمیشن */
+    wWrap.classList.add('swap');
+  });
+
+  /* ---------- لینک فعال در ناوبری ---------- */
+  var linkMap = {};
+  $$('.nav-links a').forEach(function(a){ linkMap[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var no = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting && linkMap[en.target.id]){
+          $$('.nav-links a').forEach(function(a){ a.classList.remove('active'); });
+          linkMap[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(linkMap).forEach(function(id){
+      var sec = document.getElementById(id);
+      if(sec) no.observe(sec);
+    });
+  }
+})();
+</script>
+</body>
+</html>
